@@ -140,20 +140,49 @@
     }
 
     .code-block-wrapper {
-      max-width: 600px;
+      max-width: 760px;
       margin: 0 auto 1.5rem;
       position: relative;
     }
 
-    .install-block {
+    .hero-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .install-block code {
-      white-space: nowrap;
+    .hero-tab {
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.35rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    .hero-tab.active {
+      background: #30363d;
+      color: #fff;
+      border-color: #6e7681;
+    }
+
+    .hero-code pre {
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      white-space: pre;
+      padding-right: 3rem;
+    }
+
+    .hero-copy {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
     }
 
     .copy-btn {
@@ -206,6 +235,32 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
+    }
+
+    .category-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e6edf3;
+      margin: 2.25rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #30363d;
+      scroll-margin-top: 1rem;
+    }
+
+    .category-heading:first-child {
+      margin-top: 0.5rem;
+    }
+
+    .category-count {
+      color: #8b949e;
+      font-weight: 500;
+      font-size: 0.8rem;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 999px;
+      padding: 0.1rem 0.6rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
     }
 
     .card {
@@ -504,9 +559,14 @@
       </div>
 
       <div class="code-block-wrapper">
-        <div class="code-block install-block">
-          <code>uv pip install datapond</code>
-          <button class="copy-btn" onclick="copyInstall(this)">Copy</button>
+        <div class="hero-tabs" role="group" aria-label="Access method">
+          <button class="hero-tab" data-tab="hf" onclick="setHeroTab('hf')">Hugging Face</button>
+          <button class="hero-tab" data-tab="python" onclick="setHeroTab('python')">Python</button>
+          <button class="hero-tab" data-tab="r" onclick="setHeroTab('r')">R</button>
+        </div>
+        <div class="code-block hero-code">
+          <button class="copy-btn hero-copy" onclick="copyHero(this)">Copy</button>
+          <pre id="hero-snippet"></pre>
         </div>
       </div>
 
@@ -796,9 +856,41 @@
       }).join('');
     }
 
+    // --- Hero quickstart tabs ---
+    var HERO_SNIPPETS = {
+      hf: "# Each database is a single DuckDB file on Hugging Face.\n# pip install huggingface_hub   (or download from the dataset page)\nhf download Nason/eoir-database eoir.duckdb --repo-type dataset --local-dir .\nduckdb eoir.duckdb -c \"SELECT * FROM proceedings LIMIT 5\"",
+      python: "# pip install datapond\nimport datapond\n\ncon = datapond.connect('eoir')   # remote query, no full download\ncon.sql(\"SELECT * FROM proceedings LIMIT 5\").show()",
+      r: "# install.packages(\"datapond\")\nlibrary(datapond)\n\ncon <- dp_connect(\"eoir\")   # remote query, no full download\nDBI::dbGetQuery(con, \"SELECT * FROM proceedings LIMIT 5\")"
+    };
+    var CURRENT_HERO_TAB = 'hf';
+    try {
+      var savedTab = localStorage.getItem('datapond-hero-tab');
+      if (HERO_SNIPPETS[savedTab]) CURRENT_HERO_TAB = savedTab;
+    } catch (e) {}
+
+    function renderHero() {
+      var hl = CURRENT_HERO_TAB === 'r' ? highlightR : highlightPython;
+      document.getElementById('hero-snippet').innerHTML = hl(HERO_SNIPPETS[CURRENT_HERO_TAB]);
+      var tabs = document.querySelectorAll('.hero-tab');
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i].getAttribute('data-tab') === CURRENT_HERO_TAB;
+        tabs[i].classList.toggle('active', on);
+        tabs[i].setAttribute('aria-pressed', String(on));
+      }
+    }
+
+    function setHeroTab(tab) {
+      if (!HERO_SNIPPETS[tab]) tab = 'hf';
+      CURRENT_HERO_TAB = tab;
+      try { localStorage.setItem('datapond-hero-tab', tab); } catch (e) {}
+      renderHero();
+      // Keep the Getting Started section in the same language
+      if (tab === 'python' || tab === 'r') setLang(tab);
+    }
+
     // --- Copy button ---
-    function copyInstall(btn) {
-      navigator.clipboard.writeText(SNIPPETS[CURRENT_LANG].install).then(function() {
+    function copyHero(btn) {
+      navigator.clipboard.writeText(HERO_SNIPPETS[CURRENT_HERO_TAB]).then(function() {
         btn.textContent = 'Copied!';
         btn.classList.add('copied');
         setTimeout(function() {
@@ -843,7 +935,6 @@
       document.getElementById('step-connect').innerHTML = hl(s.connect);
       document.getElementById('step-download').innerHTML = hl(s.download);
       document.getElementById('step-sql').innerHTML = hl(s.sql);
-      document.querySelector('.install-block code').innerHTML = hl(s.install);
       var tabs = document.querySelectorAll('.lang-tab');
       for (var i = 0; i < tabs.length; i++) {
         var on = tabs[i].getAttribute('data-lang') === lang;
@@ -882,13 +973,54 @@
       return months[m - 1] + ' ' + parts[0];
     }
 
-    // --- Render database cards ---
+    // --- Render database cards, grouped by category ---
+    var CATEGORY_ORDER = [
+      'Immigration & Border Enforcement',
+      'Courts, Crime & Policing',
+      'Health & Medicine',
+      'Labor & Economy',
+      'Campaign Finance & Elections',
+      'Education',
+      'Transportation Safety'
+    ];
+
     function renderCards(databases) {
       var container = document.getElementById('cards-container');
-      var grid = document.createElement('div');
-      grid.className = 'cards-grid';
 
+      var groups = {};
       databases.forEach(function(db) {
+        var cat = db.category || 'Other';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(db);
+      });
+
+      // Known categories first, in a fixed order; unknown ones after,
+      // alphabetically; 'Other' always last.
+      var order = CATEGORY_ORDER.filter(function(c) { return groups[c]; });
+      Object.keys(groups).sort().forEach(function(c) {
+        if (order.indexOf(c) === -1 && c !== 'Other') order.push(c);
+      });
+      if (groups['Other']) order.push('Other');
+
+      container.innerHTML = '';
+      order.forEach(function(cat) {
+        var heading = document.createElement('h3');
+        heading.className = 'category-heading';
+        heading.id = 'cat-' + cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        heading.innerHTML = escapeHtml(cat) +
+          ' <span class="category-count">' + groups[cat].length + '</span>';
+        container.appendChild(heading);
+
+        var grid = document.createElement('div');
+        grid.className = 'cards-grid';
+        groups[cat].forEach(function(db) {
+          grid.appendChild(buildCard(db));
+        });
+        container.appendChild(grid);
+      });
+    }
+
+    function buildCard(db) {
         var card = document.createElement('div');
         card.className = 'card';
         card.id = 'db-' + db.id;
@@ -921,11 +1053,7 @@
           '<div class="card-code">' + (CURRENT_LANG === 'r' ? highlightR("con <- datapond::dp_connect('" + db.id + "')") : highlightPython("con = datapond.connect('" + db.id + "')")) + '</div>' +
           '<div class="card-links">' + linksHtml + '</div>';
 
-        grid.appendChild(card);
-      });
-
-      container.innerHTML = '';
-      container.appendChild(grid);
+        return card;
     }
 
     function escapeHtml(str) {
@@ -964,6 +1092,7 @@
 
     // --- Fetch registry and render ---
     function init() {
+      renderHero();
       renderSteps();
 
       var REGISTRY_URL = 'https://raw.githubusercontent.com/datapond-db/registry/main/registry.json';
