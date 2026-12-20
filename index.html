@@ -593,7 +593,7 @@
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">November 29, 2026</div>
         <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">Federal judges refreshed; CMS DMEPOS coverage expanded</div>
-        <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">The November 26 Federal Judicial Center judges snapshot is live: 4,080 judges and 37,832 stored records across six tables. All 25 catalog datasets passed bounded remote checks in released Python and R clients. Newer EOIR and FJC case editions remain pending; see the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">freshness audit</a> for scope and limits.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">The November 26 Federal Judicial Center judges snapshot is live: 4,080 judges and 37,832 stored records across six tables. <span id="updates-catalog-count">The catalog's datasets</span> are checked against the registry's dated freshness audit. Newer EOIR and FJC case editions remain pending; see the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">freshness audit</a> for scope and limits.</p>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">CMS DMEPOS releases now include Geography and Service, CY2014–2024 (453,689 rows; CY2014–CY2024 only; frozen 2026-11-29); Supplier Summary (784,738 rows; 2014–2024); Referring Provider Summary (4,192,271 rows; 2014–2024); Supplier and Service Detail (5,982,724 rows; 2014–2024); Supplier Directory (56,755 rows; Snapshot 2026-11-29); Market Saturation and Utilization (58,202 rows; CBSA 2015–2025; State/County 2020–2025); Fee Schedules 2026 (144,797 rows; January, April, July and October 2026); Jurisdiction Lists (5,732 rows; Listed editions 2022–July 2026); Competitive-Bidding Monitoring and Codebooks (28,798 rows; Source editions through June 2023 and June 2024; ICD9/10 codebooks). Each artifact states its own coverage. Utilization and market files are public Original Medicare FFS aggregates and exclude Medicare Advantage. Geography levels, periods, supplier/referring-provider roles, and summary/detail counts overlap and must not be added as unique populations. Directory snapshots, payment schedules, jurisdiction lists and monitoring products have distinct grains and purposes. See the <a href="https://github.com/datapond-db/registry/blob/main/docs/CMS-DMEPOS-2026-11-29.md" style="color: #58a6ff;">coverage matrix and resumable backlog</a> for staged editions, unresolved historical sources and exclusions.</p>
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
@@ -1020,25 +1020,46 @@
       });
     }
 
+    // Registry values are data, not markup: a link is rendered only when it
+    // parses as an https URL on an expected host, and it is still escaped
+    // before being placed in an attribute.
+    var LINK_HOSTS = ['huggingface.co', 'github.com', 'raw.githubusercontent.com'];
+    function safeUrl(value) {
+      if (typeof value !== 'string') return null;
+      try {
+        var u = new URL(value);
+        if (u.protocol !== 'https:') return null;
+        if (LINK_HOSTS.indexOf(u.hostname) === -1) return null;
+        return escapeHtml(u.href);
+      } catch (e) {
+        return null;
+      }
+    }
+
     function buildCard(db) {
         var card = document.createElement('div');
         card.className = 'card';
-        card.id = 'db-' + db.id;
+        var id = (typeof db.id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(db.id)) ? db.id : '';
+        if (id) card.id = 'db-' + id;
 
         var linksHtml = '';
-        if (db.dictionary_url) {
-          linksHtml += '<a href="' + db.dictionary_url + '" target="_blank" rel="noopener">Data Dictionary</a>';
+        var dictUrl = safeUrl(db.dictionary_url);
+        var ghUrl = safeUrl(db.github);
+        var hfUrl = safeUrl(db.huggingface);
+        if (dictUrl) {
+          linksHtml += '<a href="' + dictUrl + '" target="_blank" rel="noopener">Data Dictionary</a>';
         }
-        if (db.github) {
-          linksHtml += '<a href="' + db.github + '" target="_blank" rel="noopener">GitHub</a>';
+        if (ghUrl) {
+          linksHtml += '<a href="' + ghUrl + '" target="_blank" rel="noopener">GitHub</a>';
         }
-        if (db.huggingface) {
-          linksHtml += '<a href="' + db.huggingface + '" target="_blank" rel="noopener">Hugging Face</a>';
+        if (hfUrl) {
+          linksHtml += '<a href="' + hfUrl + '" target="_blank" rel="noopener">Hugging Face</a>';
         }
 
-        var sizeDisplay = (db.size_gb == null) ? '--' : (db.size_gb < 1 && db.size_gb !== Math.round(db.size_gb * 10) / 10 ? (db.size_gb * 1024).toFixed(1) + ' MiB' : db.size_gb.toFixed(db.size_gb < 1 ? 1 : 2) + ' GiB');
-        var rowCount = db.rows ? formatRows(db.rows) : '--';
-        var tableCount = db.tables || '--';
+        var sizeGb = (typeof db.size_gb === 'number' && isFinite(db.size_gb) && db.size_gb > 0) ? db.size_gb : null;
+        var sizeDisplay = (sizeGb == null) ? '--' : (sizeGb < 1 && sizeGb !== Math.round(sizeGb * 10) / 10 ? (sizeGb * 1024).toFixed(1) + ' MiB' : sizeGb.toFixed(sizeGb < 1 ? 1 : 2) + ' GiB');
+        var rowCount = (typeof db.rows === 'number' && isFinite(db.rows) && db.rows > 0) ? formatRows(db.rows) : '--';
+        var tableCount = (typeof db.tables === 'number' && isFinite(db.tables) && db.tables > 0) ? db.tables : '--';
 
         card.innerHTML =
           '<h3 class="card-name">' + escapeHtml(db.name) + '</h3>' +
@@ -1050,14 +1071,14 @@
           '</div>' +
           '<div class="card-source">Source: ' + escapeHtml(db.source || '') + (db.maintainer ? ' · Maintainer: ' + escapeHtml(db.maintainer) : '') + '</div>' +
           '<div class="card-coverage">Coverage: ' + escapeHtml(db.data_date_range || '--') + ' · Last rebuilt: ' + formatRebuilt(db.last_rebuilt) + ' · Updates: ' + escapeHtml(db.update_frequency || '--') + '</div>' +
-          '<div class="card-code">' + (CURRENT_LANG === 'r' ? highlightR("con <- datapond::dp_connect('" + db.id + "')") : highlightPython("con = datapond.connect('" + db.id + "')")) + '</div>' +
+          '<div class="card-code">' + (CURRENT_LANG === 'r' ? highlightR("con <- datapond::dp_connect('" + id + "')") : highlightPython("con = datapond.connect('" + id + "')")) + '</div>' +
           '<div class="card-links">' + linksHtml + '</div>';
 
         return card;
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1073,6 +1094,13 @@
 
       document.getElementById('stat-rows').textContent = formatRows(totalRows) + '+ rows';
       document.getElementById('stat-dbs').textContent = databases.length + ' databases';
+
+      // The Updates copy derives the catalog count from the live registry
+      // instead of hardcoding a number that goes stale.
+      var updatesCount = document.getElementById('updates-catalog-count');
+      if (updatesCount) {
+        updatesCount.textContent = 'All ' + databases.length + ' catalog datasets';
+      }
     }
 
     // --- Update footer with per-database repo links ---
