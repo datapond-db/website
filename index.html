@@ -591,9 +591,15 @@
     <div class="container">
       <h2>Updates</h2>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
+        <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">December 20, 2026</div>
+        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">December refreshes and independent release checks</div>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">The November EOIR snapshot, FJC court records and judges, O*NET 31.1, Medicaid enrollment, ICE references, and DME directory and jurisdiction updates are live. New additions include CMS Star Ratings, January 2027 DME fees, and the November FDA Orange Book edition. Python client 0.1.8 fixes compatibility with DuckDB 2.x.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;"><span id="updates-catalog-count">The catalog's datasets</span> passed independent remote checks of published row and table counts. Source freshness is a separate check: some sources remain inaccessible or need rebuilding. See the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">dated freshness audit</a> for limits and remaining work.</p>
+      </div>
+      <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">November 29, 2026</div>
         <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">Federal judges refreshed; CMS DMEPOS coverage expanded</div>
-        <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">The November 26 Federal Judicial Center judges snapshot is live: 4,080 judges and 37,832 stored records across six tables. <span id="updates-catalog-count">The catalog's datasets</span> are checked against the registry's dated freshness audit. Newer EOIR and FJC case editions remain pending; see the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">freshness audit</a> for scope and limits.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">As of this November update, the November 26 Federal Judicial Center snapshot contained 4,080 judges and 37,832 stored records across six tables. The EOIR and FJC case editions pending at that time were refreshed on December 20; see the latest update above.</p>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">CMS DMEPOS releases now include Geography and Service, CY2014–2024 (453,689 rows; CY2014–CY2024 only; frozen 2026-11-29); Supplier Summary (784,738 rows; 2014–2024); Referring Provider Summary (4,192,271 rows; 2014–2024); Supplier and Service Detail (5,982,724 rows; 2014–2024); Supplier Directory (56,755 rows; Snapshot 2026-11-29); Market Saturation and Utilization (58,202 rows; CBSA 2015–2025; State/County 2020–2025); Fee Schedules 2026 (144,797 rows; January, April, July and October 2026); Jurisdiction Lists (5,732 rows; Listed editions 2022–July 2026); Competitive-Bidding Monitoring and Codebooks (28,798 rows; Source editions through June 2023 and June 2024; ICD9/10 codebooks). Each artifact states its own coverage. Utilization and market files are public Original Medicare FFS aggregates and exclude Medicare Advantage. Geography levels, periods, supplier/referring-provider roles, and summary/detail counts overlap and must not be added as unique populations. Directory snapshots, payment schedules, jurisdiction lists and monitoring products have distinct grains and purposes. See the <a href="https://github.com/datapond-db/registry/blob/main/docs/CMS-DMEPOS-2026-11-29.md" style="color: #58a6ff;">coverage matrix and resumable backlog</a> for staged editions, unresolved historical sources and exclusions.</p>
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
@@ -858,9 +864,9 @@
 
     // --- Hero quickstart tabs ---
     var HERO_SNIPPETS = {
-      hf: "# Every datapond database is one DuckDB file hosted on Hugging Face.\n# The example below uses 'eoir': U.S. immigration court records (174M rows).\n\n# 1. Download the file (first: pip install huggingface_hub,\n#    or click Download on the dataset page instead)\nhf download Nason/eoir-database eoir.duckdb --repo-type dataset --local-dir .\n\n# 2. Open it with the DuckDB CLI -- or from Python, R, or any DuckDB client\nduckdb eoir.duckdb -c \"SELECT * FROM proceedings LIMIT 5\"",
-      python: "# Install the client once: pip install datapond\nimport datapond\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# nothing is downloaded up front.\ncon = datapond.connect('eoir')\n\n# con is a DuckDB connection: run any SQL against its tables.\ncon.sql(\"SELECT * FROM proceedings LIMIT 5\").show()\n\n# Working with it a lot? Save a local copy instead:\n# datapond.download('eoir')",
-      r: "# Install the client once: install.packages(\"datapond\")\nlibrary(datapond)\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# nothing is downloaded up front.\ncon <- dp_connect(\"eoir\")\n\n# con is a DBI connection: run any SQL against its tables.\nDBI::dbGetQuery(con, \"SELECT * FROM proceedings LIMIT 5\")\n\n# Working with it a lot? Save a local copy instead:\n# dp_download(\"eoir\")"
+      hf: "# Every datapond database is one DuckDB file hosted on Hugging Face.\n# The example below uses 'eoir': U.S. immigration court records.\n\n# 1. Download the file (first: pip install huggingface_hub,\n#    or click Download on the dataset page instead)\nhf download Nason/eoir-database eoir.duckdb --repo-type dataset --local-dir .\n\n# 2. Open it with the DuckDB CLI -- or from Python, R, or any DuckDB client\nduckdb eoir.duckdb -c \"SELECT * FROM proceedings LIMIT 5\"",
+      python: "# Install the client once: pip install datapond\nimport datapond\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# no full database download is required.\ncon = datapond.connect('eoir')\n\n# con is a DuckDB connection: run any SQL against its tables.\ncon.sql(\"SELECT * FROM proceedings LIMIT 5\").show()\n\n# Working with it a lot? Save a local copy instead:\n# datapond.download('eoir')",
+      r: "# Install the client once: install.packages(\"datapond\")\nlibrary(datapond)\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# no full database download is required.\ncon <- dp_connect(\"eoir\")\n\n# con is a DBI connection: run any SQL against its tables.\nDBI::dbGetQuery(con, \"SELECT * FROM proceedings LIMIT 5\")\n\n# Working with it a lot? Save a local copy instead:\n# dp_download(\"eoir\")"
     };
     var CURRENT_HERO_TAB = 'hf';
     try {
@@ -897,6 +903,9 @@
           btn.textContent = 'Copy';
           btn.classList.remove('copied');
         }, 1500);
+      }).catch(function() {
+        btn.textContent = 'Select text to copy';
+        setTimeout(function() { btn.textContent = 'Copy'; }, 3000);
       });
     }
 
