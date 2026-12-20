@@ -858,9 +858,9 @@
 
     // --- Hero quickstart tabs ---
     var HERO_SNIPPETS = {
-      hf: "# Each database is a single DuckDB file on Hugging Face.\n# pip install huggingface_hub   (or download from the dataset page)\nhf download Nason/eoir-database eoir.duckdb --repo-type dataset --local-dir .\nduckdb eoir.duckdb -c \"SELECT * FROM proceedings LIMIT 5\"",
-      python: "# pip install datapond\nimport datapond\n\ncon = datapond.connect('eoir')   # remote query, no full download\ncon.sql(\"SELECT * FROM proceedings LIMIT 5\").show()",
-      r: "# install.packages(\"datapond\")\nlibrary(datapond)\n\ncon <- dp_connect(\"eoir\")   # remote query, no full download\nDBI::dbGetQuery(con, \"SELECT * FROM proceedings LIMIT 5\")"
+      hf: "# Every datapond database is one DuckDB file hosted on Hugging Face.\n# The example below uses 'eoir': U.S. immigration court records (174M rows).\n\n# 1. Download the file (first: pip install huggingface_hub,\n#    or click Download on the dataset page instead)\nhf download Nason/eoir-database eoir.duckdb --repo-type dataset --local-dir .\n\n# 2. Open it with the DuckDB CLI -- or from Python, R, or any DuckDB client\nduckdb eoir.duckdb -c \"SELECT * FROM proceedings LIMIT 5\"",
+      python: "# Install the client once: pip install datapond\nimport datapond\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# nothing is downloaded up front.\ncon = datapond.connect('eoir')\n\n# con is a DuckDB connection: run any SQL against its tables.\ncon.sql(\"SELECT * FROM proceedings LIMIT 5\").show()\n\n# Working with it a lot? Save a local copy instead:\n# datapond.download('eoir')",
+      r: "# Install the client once: install.packages(\"datapond\")\nlibrary(datapond)\n\n# Connect to the 'eoir' database (U.S. immigration court records).\n# Queries fetch only the byte ranges they need over HTTP --\n# nothing is downloaded up front.\ncon <- dp_connect(\"eoir\")\n\n# con is a DBI connection: run any SQL against its tables.\nDBI::dbGetQuery(con, \"SELECT * FROM proceedings LIMIT 5\")\n\n# Working with it a lot? Save a local copy instead:\n# dp_download(\"eoir\")"
     };
     var CURRENT_HERO_TAB = 'hf';
     try {
