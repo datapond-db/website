@@ -592,21 +592,21 @@
       <h2>Updates</h2>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">December 20, 2026</div>
-        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">December refreshes and independent release checks</div>
+        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">December refreshes and new datasets</div>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">The November EOIR snapshot, FJC court records and judges, O*NET 31.1, Medicaid enrollment, ICE references, and DME directory and jurisdiction updates are live. New additions include CMS Star Ratings, January 2027 DME fees, and the November FDA Orange Book edition. Python client 0.1.8 fixes compatibility with DuckDB 2.x.</p>
-        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;"><span id="updates-catalog-count">The catalog's datasets</span> passed independent remote checks of published row and table counts. Source freshness is a separate check: some sources remain inaccessible or need rebuilding. See the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">dated freshness audit</a> for limits and remaining work.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">Source snapshot dates and coverage limits for every dataset are documented in the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" style="color: #58a6ff;">dated freshness report</a>.</p>
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">November 29, 2026</div>
         <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">Federal judges refreshed; CMS DMEPOS coverage expanded</div>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">As of this November update, the November 26 Federal Judicial Center snapshot contained 4,080 judges and 37,832 stored records across six tables. The EOIR and FJC case editions pending at that time were refreshed on December 20; see the latest update above.</p>
-        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">CMS DMEPOS releases now include Geography and Service, CY2014–2024 (453,689 rows; CY2014–CY2024 only; frozen 2026-11-29); Supplier Summary (784,738 rows; 2014–2024); Referring Provider Summary (4,192,271 rows; 2014–2024); Supplier and Service Detail (5,982,724 rows; 2014–2024); Supplier Directory (56,755 rows; Snapshot 2026-11-29); Market Saturation and Utilization (58,202 rows; CBSA 2015–2025; State/County 2020–2025); Fee Schedules 2026 (144,797 rows; January, April, July and October 2026); Jurisdiction Lists (5,732 rows; Listed editions 2022–July 2026); Competitive-Bidding Monitoring and Codebooks (28,798 rows; Source editions through June 2023 and June 2024; ICD9/10 codebooks). Each artifact states its own coverage. Utilization and market files are public Original Medicare FFS aggregates and exclude Medicare Advantage. Geography levels, periods, supplier/referring-provider roles, and summary/detail counts overlap and must not be added as unique populations. Directory snapshots, payment schedules, jurisdiction lists and monitoring products have distinct grains and purposes. See the <a href="https://github.com/datapond-db/registry/blob/main/docs/CMS-DMEPOS-2026-11-29.md" style="color: #58a6ff;">coverage matrix and resumable backlog</a> for staged editions, unresolved historical sources and exclusions.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">CMS DMEPOS releases now include Geography and Service, CY2014–2024 (453,689 rows; CY2014–CY2024 only; frozen 2026-11-29); Supplier Summary (784,738 rows; 2014–2024); Referring Provider Summary (4,192,271 rows; 2014–2024); Supplier and Service Detail (5,982,724 rows; 2014–2024); Supplier Directory (56,755 rows; Snapshot 2026-11-29); Market Saturation and Utilization (58,202 rows; CBSA 2015–2025; State/County 2020–2025); Fee Schedules 2026 (144,797 rows; January, April, July and October 2026); Jurisdiction Lists (5,732 rows; Listed editions 2022–July 2026); Competitive-Bidding Monitoring and Codebooks (28,798 rows; Source editions through June 2023 and June 2024; ICD9/10 codebooks). Each artifact states its own coverage. Utilization and market files are public Original Medicare FFS aggregates and exclude Medicare Advantage. Geography levels, periods, supplier/referring-provider roles, and summary/detail counts overlap and must not be added as unique populations. Directory snapshots, payment schedules, jurisdiction lists and monitoring products have distinct grains and purposes. See the <a href="https://github.com/datapond-db/registry/blob/main/docs/CMS-DMEPOS-2026-11-29.md" style="color: #58a6ff;">coverage matrix</a> for edition coverage and exclusions.</p>
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">November 16, 2026</div>
-        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">25 datasets: Medicaid enrollment and verified November refreshes</div>
+        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">25 datasets: Medicaid enrollment and November refreshes</div>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">CMS Medicaid and CHIP enrollment is now available. November refreshes cover ClinicalTrials registered studies, EOIR immigration courts, DOL visa certifications, IPEDS historical revisions, FJC judges and ICE 287(g) agreements. The catalog also reflects the November 9 FEC snapshot. Dataset pages explain source dates, units, checks and limits.</p>
-        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">Source currency checks and historical-audit limits are documented in the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" target="_blank" rel="noopener" style="color: #58a6ff;">dated freshness audit</a>. The cards above use the current public catalog.</p>
+        <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">Source snapshot dates and coverage limits are documented in the <a href="https://github.com/datapond-db/registry/blob/main/FRESHNESS.md" target="_blank" rel="noopener" style="color: #58a6ff;">dated freshness report</a>. The cards above use the current public catalog.</p>
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
   <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">October 18, 2026</div>
@@ -616,7 +616,7 @@
     <a href="https://huggingface.co/datasets/Nason/qcew-database" target="_blank" rel="noopener" style="color: #58a6ff;">QCEW 2025 annual</a>: covered employment and wages, with all disclosure flags and a suppression-aware view (3.1M rows; BLS public domain).
     <a href="https://huggingface.co/datasets/Nason/fars-database" target="_blank" rel="noopener" style="color: #58a6ff;">FARS 2024</a>: the first Annual Report File, with 36,297 fatal crashes and views that aggregate people and vehicles before joining.
   </p>
-  <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">Each page includes Python, R and SQL examples, links to table and field dictionaries, researcher caveats, source provenance and a changelog. The pinned public artifacts have been checked against their sources and queried from Python and R.</p>
+  <p style="color: #8b949e; font-size: 0.95rem; margin: 0 0 0.8rem;">Each page includes Python, R and SQL examples, links to table and field dictionaries, researcher caveats, source provenance and a changelog.</p>
   <p style="color: #8b949e; font-size: 0.95rem; margin: 0;"><strong style="color: #c9d1d9;">All three are now in the 19-database catalog.</strong> Find them in the database cards above or use normal Python and R package discovery. Their immutable direct URLs remain available on the dataset pages.</p>
 </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px; margin-bottom: 1rem;">
@@ -630,8 +630,7 @@
           <strong style="color: #c9d1d9;">courtlistener</strong>: CourtListener's judge database (16,190
           judges, 51,289 positions), its registry of 3,353 courts, and 32,336 federal judicial
           financial disclosure reports with their gifts, debts, reimbursements and income line items,
-          joinable to the FJC directory. Also this week: an independent audit of every repository and
-          database, answered in four rounds (see the changelog).
+          joinable to the FJC directory.
           <a href="https://github.com/datapond-db/registry/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="color: #58a6ff;">Full changelog →</a>
         </p>
       </div>
@@ -674,8 +673,7 @@
           (59M rows), DOL H-1B/PERM through FY2026 Q3 (with a fix for date
           columns that had been empty), and FEC campaign finance through the
           current 2026 cycle (355M rows), plus IPEDS through the 2025-26
-          provisional release (27.9M rows). The July audit's repairs now run as
-          regression checks inside every build. New:
+          provisional release (27.9M rows). New:
           <a href="https://github.com/datapond-db/datapond-r" target="_blank" rel="noopener" style="color: #58a6ff;">an R package</a>
           with the same API as the Python client, and datapond 0.1.3 on PyPI.
           <a href="https://github.com/datapond-db/registry/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="color: #58a6ff;">Full changelog →</a>
@@ -683,13 +681,11 @@
       </div>
       <div style="border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem 1.5rem; max-width: 800px;">
         <div style="color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem;">July 6, 2026</div>
-        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">Full refresh + data-quality audit of all databases</div>
+        <div style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;">Full refresh of all databases</div>
         <p style="color: #8b949e; font-size: 0.95rem; margin: 0;">
           Every existing database was rebuilt from its latest source (ICE gains
           a new encounters table and the 2026 FOIA release; CMS Medicare adds
-          CY2024; FEC covers the 2026 cycle), then independently audited from a
-          researcher's perspective and repaired — including fixes to views,
-          lookups, and column typing that affected published-number accuracy.
+          CY2024; FEC covers the 2026 cycle); fixes to views, lookups and column typing corrected published-number accuracy.
           Two databases were added the next day: CMS Open Payments (172.5M rows)
           and DOL H-1B/PERM visa disclosures (8.5M rows). Each README now
           carries a researcher-caveats section, and every HuggingFace dataset
